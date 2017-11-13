@@ -23,9 +23,13 @@ This shader is intended to support user-controlled coloring of parts.  It uses s
 * _TemperatureColor - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
 * _BurnColor - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
 
+----
+
 ### SSTU/SolarShader
 #### Texture Slots
 #### Properties (float/color)
+
+----
 
 ### SSTU/PBR/Metallic
 #### Texture Slots
@@ -46,6 +50,8 @@ This shader is intended to support user-controlled coloring of parts.  It uses s
 * _RimColor - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
 * _TemperatureColor - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
 * _BurnColor - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
+
+----
 
 ### SSTU/PBR/StockDiffuseBumped
 #### Texture Slots
