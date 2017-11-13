@@ -1,4 +1,63 @@
-## Shader Docs
+# Shader Documentation
+
+## Shader Summary
+The shaders included in TexturesUnlimited are:
+* SSTU/PBR/Metallic - U5 Standard Metallic analogue
+* SSTU/PBR/StockMetallicBumped - Metallic shader that uses diffuse-A channel for gloss/smoothness
+* SSTU/Masked - Legacy 'Recoloring' shader
+* SSTU/PBR/Masked - PBR 'Recoloring' shader
+* SSTU/SolarShader - Legacy back-lit 'Solar Panel' shader
+* SSTU/PBR/Solar - PBR back-lit 'Solar Panel' shader
+
+----
+## Shader Details
+
+
+### SSTU/PBR/Metallic
+Unity 5 Standard Metallic Shader analogue, with a subset of supported features.  All main texture inputs exist and are used equivalently to U5S.  The only adjustable 'property' is the main Color property.  Full documentation of texture use can be found:  https://docs.unity3d.com/Manual/shader-StandardShader.html
+#### Texture Slots
+* **_MainTex** - RGB - Diffuse/Albedo/Base color texture
+  * RGB = Diffuse/Albedo/Base color
+* **_MetallicGlossMap** - RGBA - Metallic Gloss Map
+  * RGB = Grayscale Metallic mask.  Reads from the R channel
+  * A = Grayscale smoothness/gloss map.
+* **_BumpMap** - NRM - Normal Map
+* **_AoMap** - RGB - Grayscale AO map, reads actual color from R channel
+* **_Emissive** - RGB - Emission Color
+
+#### Properties (float/color)
+* **_Color** - Tint applied to the color sampled from _MainTex texture
+* **_EmissiveColor** - Tint applied to the color sampled from _Emissive texture
+* **_Opacity** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually) -- adjusts the opacity of both the main mesh and emissive highlighting
+* **_RimFalloff** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
+* **_RimColor** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
+* **_TemperatureColor** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
+* **_BurnColor** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
+
+----
+
+### SSTU/PBR/StockMetallicBumped
+Unity 5 Standard Metallic Shader analogue, with a subset of supported features.  Intended to allow for easier use of existing stock Diff(RGB)Spec(A) textures.  Reads the gloss/smoothness value from the existing diffuse texture alpha channel.  Full documentation of texture use can be found:  https://docs.unity3d.com/Manual/shader-StandardShader.html
+
+#### Texture Slots
+* **_MainTex** - RGB - Diffuse/Albedo/Base color texture
+  * RGB = Diffuse/Albedo/Base color
+  * A = Grayscale smoothness/gloss map.
+* **_MetallicGlossMap** - RGB - Metallic Map
+  * RGB = Grayscale Metallic mask.  Reads from the R channel
+* **_BumpMap** - NRM - Normal Map
+* **_AoMap** - RGB - Grayscale AO map, reads actual color from R channel
+* **_Emissive** - RGB - Emission Color
+#### Properties (float/color)
+* **_Color** - Tint applied to the color sampled from _MainTex texture
+* **_EmissiveColor** - Tint applied to the color sampled from _Emissive texture
+* **_Opacity** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually) -- adjusts the opacity of both the main mesh and emissive highlighting
+* **_RimFalloff** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
+* **_RimColor** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
+* **_TemperatureColor** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
+* **_BurnColor** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
+
+----
 
 ### SSTU/Masked
 This shader is intended to support user-controlled coloring of parts.  It uses specially authored diffuse and specular textures that function as grayscale detail masks in user-controlled areas, and as standard diff/spec textures in non-user controlled areas.  The _MaskTex determines which portions of the texture can be adjusted by the user, with each RGB channel from the _MaskTex denoting a specific 'recoloring channel'; for example if the 'R' channel in the _MaskTex = 1, then all color input for that fragment will come from _UserColor1.
@@ -55,32 +114,3 @@ PBR version of the SSTU/Masked shader.  Includes additional shader property for 
 * **_RimColor** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
 * **_TemperatureColor** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
 * **_BurnColor** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
-
-----
-
-### SSTU/PBR/Metallic
-Analogue of the Unity 5 Standard Metallic shader, with a subset of supported features.  All main texture inputs exist and are used equivalently to U5S.  The only adjustable 'property' is the main Color property.  Full documentation of functions can be found:  https://docs.unity3d.com/Manual/shader-StandardShader.html
-#### Texture Slots
-* **_MainTex** - RGB - Diffuse/Albedo/Base color texture
-  * RGB = 
-* **_MetallicGlossMap** - RGBA - Metallic Gloss Map
-  * RGB = Grayscale Metallic mask.  Reads from the R channel
-  * A = Grayscale smoothness/gloss map.
-* **_BumpMap** - NRM - Normal Map
-* **_AoMap** - RGB - Grayscale AO map, reads actual color from R channel
-* **_Emissive** - RGB - Emission Color
-
-#### Properties (float/color)
-* **_Color** - Tint applied to the color sampled from _MainTex texture
-* **_EmissiveColor** - Tint applied to the color sampled from _Emissive texture
-* **_Opacity** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually) -- adjusts the opacity of both the main mesh and emissive highlighting
-* **_RimFalloff** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
-* **_RimColor** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
-* **_TemperatureColor** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
-* **_BurnColor** - Used in stock part-highlighting and stock thermal emissive (do not adjust manually)
-
-----
-
-### SSTU/PBR/StockDiffuseBumped
-#### Texture Slots
-#### Properties (float/color)
