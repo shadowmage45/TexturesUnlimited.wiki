@@ -32,7 +32,7 @@ This shader is intended to support user-controlled coloring of parts.  It uses s
 ----
 
 ### SSTU/PBR/Masked
-This shader is intended to support user-controlled coloring of parts.  It uses specially authored diffuse and specular textures that function as grayscale detail masks in user-controlled areas, and as standard diff/spec textures in non-user controlled areas.  The _MaskTex determines which portions of the texture can be adjusted by the user, with each RGB channel from the _MaskTex denoting a specific 'recoloring channel'; for example if the 'R' channel in the _MaskTex = 1, then all color input for that fragment will come from _UserColor1.
+PBR version of the SSTU/Masked shader.  Includes additional shader property for the user to input metallic values for the masked portions of a texture.
 #### Texture Slots
 * **_MainTex** - RGB - Diffuse Detail Mask
   * RGB = Base of 128,128,128 with MINOR highlights and shadows added to it
@@ -59,6 +59,7 @@ This shader is intended to support user-controlled coloring of parts.  It uses s
 ----
 
 ### SSTU/PBR/Metallic
+Analogue of the Unity 5 Standard Metallic shader, with a subset of supported features.  All main texture inputs exist and are used equivalently to U5S.  The only adjustable 'property' is the main Color property.  Full documentation of functions can be found:  https://docs.unity3d.com/Manual/shader-StandardShader.html
 #### Texture Slots
 * **_MainTex** - RGB - Diffuse/Albedo/Base color texture
   * RGB = 
