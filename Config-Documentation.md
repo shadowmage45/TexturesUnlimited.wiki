@@ -1,0 +1,111 @@
+# Configuration File Documentation
+
+## Material Definitions
+The same material definition format is used throughout the shader and texture handling functions.  It is specified as follows:
+
+A TEXTURE root level node.  This defines a set of textures that will be used to create (or adjust) a material.  Inside of it are contained the shader name, texture paths, shader properties, and mesh names to construct the material.  Multiple TEXTURE blocks may be used anywhere that they are supported, each denoting different shader/texture/mesh combinations that should be applied simultaneously.
+E.g.  the first TEXTURE block applies to all meshes except the window meshes.  The second TEXTURE block might only apply to only the window meshes (which meshes are in each block is specified in the configs).
+
+Example of a compound material setup.  This ends up creating two materials, one for the first TEXTURE block, one for the second TEXTURE block.  Each material is only applied to the meshes specified by the mesh= and excludeMesh= lines.
+
+````
+// the 'main' material assignment; in this case it is being applied
+// to all meshes EXCEPT those specified by the 'excludeMesh' definitions
+TEXTURE
+{
+    //the name of the shader to use
+    shader = SSTU/SolarShader
+
+    //the textures to assign to the texture slots in the shader
+    //these are defined as 'texture = <slotName>, <path>
+    texture = _MainTex, SSTU/Assets/ST-GEN-DSP-ISS-DIFF
+    texture = _BumpMap, SSTU/Assets/ST-GEN-DSP-ISS-NRM
+    texture = _SpecMap, SSTU/Assets/ST-GEN-DSP-ISS-SPEC
+    texture = _Emissive, SSTU/Assets/ST-GEN-DSP-ISS-GLOW
+    texture = _AOMap, SSTU/Assets/ST-GEN-DSP-ISS-AO
+
+    //meshes may either be specified as a 'blacklist' or a 'whitelist'
+    // to use the 'blacklist' function, specify at least one 'excludeMesh=' line
+    // any meshes not excluded will have this material applied
+    // to use the 'whitelist' function, specify at least one 'mesh=' line
+    // any mesh that matches the name exactly   will have this material applied
+    excludeMesh = ST-GEN-DSP-ISS
+    excludeMesh = ST-DSP-ISS-Base
+    excludeMesh = ST-DSP-ISS-TopCap
+
+    //PROPERTY blocks can be used for any exposed shader uniform property; float values and color inputs
+    PROPERTY
+    {
+        //the name of the property as defined in the shader
+        name = _RimFalloff
+        //for float properties, specify a 'float=' value
+        float = 2
+    }
+    PROPERTY
+    {
+        name = _BacklightClamp
+        float = 0.25
+    }
+    PROPERTY
+    {
+        name = _Shininess
+        float = 0.25
+    }
+    PROPERTY
+    {
+        name = _Color
+        //for color properties, specify a 'color=' value
+        color = 1.0, 1.0, 1.0, 1.0
+    }
+}
+//the 'second' material assignment
+//this material will only be applied to the meshes specified by the 'mesh=' lines
+//which just happen to be the meshes that were excluded from the first material
+TEXTURE
+{
+    shader = SSTU/Masked
+    texture = _MainTex, SSTU/Assets/ST-GEN-DSP-ISS-DIFF
+    texture = _BumpMap, SSTU/Assets/ST-GEN-DSP-ISS-NRM
+    texture = _SpecMap, SSTU/Assets/ST-GEN-DSP-ISS-SPEC
+    texture = _AOMap, SSTU/Assets/ST-GEN-DSP-ISS-AO
+    mesh = ST-GEN-DSP-ISS
+    mesh = ST-DSP-ISS-Base
+    mesh = ST-DSP-ISS-TopCap
+    PROPERTY
+    {
+        name = _Shininess
+        float = 0.08
+    }
+}
+//between material setups of the two TEXTURE blocks, all meshes within the model have been successfully adjusted and had textures/materials reassigned.
+````
+
+## Default Shader Assignments - Texture and Shader Replacement
+
+If all that you want to do is replace the shader and/or textures assigned to a model, you can use the Default Shader Assignment feature.
+
+This feature is used by creating a config file that specifies what model(s) to update, what mesh(es) in the model to adjust, and what shaders/textures to use for each mesh.
+
+Config Example:
+````
+KSP_MODEL_SHADER
+{
+        // this is the name of the configuration
+        // it should be unique amongst KSP_MODEL_SHADER configs to allow for MM patching
+	name = SSTU/Assets/ST-GEN-DSP-ISS
+
+        //this is the name of the model file to adjust.
+        //you may specify multiple 'model =', which each line denoting a separate .mu model to adjust
+	model = SSTU/Assets/ST-GEN-DSP-ISS
+        //the TEXTURE blocks set up a material to be applied to one or more meshes
+        //see blow for examples/details on how to set these up
+        TEXTURE        
+        {
+              //internals here
+        }
+}
+````
+
+## Texture Sets
+Texture sets denote a set of material/mesh/texture definitions that are applied at run-time, and can be swapped while in the editor by the user.  These use the same TEXTURE material definitions as the default-shader-replacement, but they are wrapped inside of a different root-node that allows them to be found and used by the TextureSwitch module.
+
