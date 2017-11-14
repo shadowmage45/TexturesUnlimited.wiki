@@ -6,7 +6,7 @@ The same material definition format is used throughout the shader and texture ha
 A TEXTURE root level node.  This defines a set of textures that will be used to create (or adjust) a material.  Inside of it are contained the shader name, texture paths, shader properties, and mesh names to construct the material.  Multiple TEXTURE blocks may be used anywhere that they are supported, each denoting different shader/texture/mesh combinations that should be applied simultaneously.
 E.g.  the first TEXTURE block applies to all meshes except the window meshes.  The second TEXTURE block might only apply to only the window meshes (which meshes are in each block is specified in the configs).
 
-Example of a compound material setup.  This ends up creating two materials, one for the first TEXTURE block, one for the second TEXTURE block.  Each material is only applied to the meshes specified by the mesh= and excludeMesh= lines.
+Example of a compound material setup.  This ends up creating two materials, one for the first TEXTURE block, one for the second TEXTURE block.  Each material is only applied to the meshes specified by the mesh= and excludeMesh= lines.  This would all be considered part of one 'Texture Set'(though might not be labeled as such depending on where it is used).
 
 ````
 // the 'main' material assignment; in this case it is being applied
@@ -17,7 +17,7 @@ TEXTURE
     shader = SSTU/SolarShader
 
     //the textures to assign to the texture slots in the shader
-    //these are defined as 'texture = <slotName>, <path>
+    //these are defined as 'texture = <shaderTextureSlot>, <pathToTexture>'
     texture = _MainTex, SSTU/Assets/ST-GEN-DSP-ISS-DIFF
     texture = _BumpMap, SSTU/Assets/ST-GEN-DSP-ISS-NRM
     texture = _SpecMap, SSTU/Assets/ST-GEN-DSP-ISS-SPEC
@@ -60,7 +60,7 @@ TEXTURE
 }
 //the 'second' material assignment
 //this material will only be applied to the meshes specified by the 'mesh=' lines
-//which just happen to be the meshes that were excluded from the first material
+//which happens to be the meshes that were excluded from the first material
 TEXTURE
 {
     shader = SSTU/Masked
@@ -77,7 +77,7 @@ TEXTURE
         float = 0.08
     }
 }
-//between material setups of the two TEXTURE blocks, all meshes within the model have been successfully adjusted and had textures/materials reassigned.
+//between material setups of the two TEXTURE blocks, all meshes within the model have been adjusted and had shaders/textures reassigned.
 ````
 
 ## Default Shader Assignments - Texture and Shader Replacement
@@ -101,11 +101,13 @@ KSP_MODEL_SHADER
         //see blow for examples/details on how to set these up
         TEXTURE        
         {
-              //internals here
+              //internals here; see texture definition from above
         }
 }
 ````
 
-## Texture Sets
-Texture sets denote a set of material/mesh/texture definitions that are applied at run-time, and can be swapped while in the editor by the user.  These use the same TEXTURE material definitions as the default-shader-replacement, but they are wrapped inside of a different root-node that allows them to be found and used by the TextureSwitch module.
+## Texture Switch
+The texture switch part-module
+
+## Recoloring System
 
