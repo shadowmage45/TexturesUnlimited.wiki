@@ -6,6 +6,19 @@ The same material definition format is used throughout the shader and texture ha
 A TEXTURE root level node.  This defines a set of textures that will be used to create (or adjust) a material.  Inside of it are contained the shader name, texture paths, shader properties, and mesh names to construct the material.  Multiple TEXTURE blocks may be used anywhere that they are supported, each denoting different shader/texture/mesh combinations that should be applied simultaneously.
 E.g.  the first TEXTURE block applies to all meshes except the window meshes.  The second TEXTURE block might only apply to only the window meshes (which meshes are in each block is specified in the configs).
 
+Example of the simplest material setup; applying a single material with a single texture to an entire model, with no additional properties specified.
+````
+TEXTURE
+{
+    //the name of the shader to use
+    shader = KSP/Diffuse
+    //the textures to assign to the texture slots in the shader
+    //these are defined as 'texture = <shaderTextureSlot>, <pathToTexture>'
+    texture = _MainTex, SSTU/Assets/ST-GEN-DSP-ISS-DIFF
+}
+````
+
+
 Example of a compound material setup.  This ends up creating two materials, one for the first TEXTURE block, one for the second TEXTURE block.  Each material is only applied to the meshes specified by the mesh= and excludeMesh= lines.  This would all be considered part of one 'Texture Set'(though might not be labeled as such depending on where it is used).
 
 ````
@@ -106,8 +119,79 @@ KSP_MODEL_SHADER
 }
 ````
 
+````
+
+Example of a single material being used to replace the window shaders on one of the stock command pods:
+````
+KSP_MODEL_SHADER
+{
+	name = Glass
+	model = Squad/Parts/Command/Mk1-2Pod/model
+	TEXTURE
+	{
+		shader = SSTU/PBR/StockMetallicBumped
+		mesh = SideWindow
+		mesh = FrontWindow
+		texture = _MainTex, YourModHere/Assets/newWindowDIFF
+		texture = _MetallicGlossMap, YourModHere/Assets/newWindowMET
+	}
+}
+````
+````
+
 ## Texture Switch
-The texture switch part-module
+The texture switch part-module facilitates switching between 'Texture Sets' at run-time.
+The module is added to a part such as:
+````
+MODULE
+{
+    //standard module name
+    name = KSPTextureSwitch
+    //this is the root transform from which the texture set will be applied; allows for models to use multiple texture-switch modules
+    transformName = MainChuteTransform
+    //for recolorable texture sets, this is the name that will be displayed for the 'section' in the GUI
+    sectionName = Main Chute
+    //each of these TEXTURESET defini
+    TEXTURESET
+    {			
+        name = Parachutes-A
+    }
+    TEXTURESET
+    {
+        name = Parachutes-B
+    }
+    TEXTURESET
+    {
+        name = Parachutes-C
+    }
+}
+````
+And its texture-sets refer to root-node texture sets, constructed such as:
+
+````
+KSP_TEXTURE_SET
+{
+	name = Parachutes-A
+	title = Striped
+        recolorable = true
+	TEXTURE
+	{
+		shader = SSTU/Masked
+		texture = _MainTex, SSTU/Assets/SC-GEN-PAR-DIFF
+		texture = _BumpMap, SSTU/Assets/SC-GEN-PAR-NRM
+		texture = _SpecMap, SSTU/Assets/SC-GEN-PAR-SPEC
+		texture = _MaskTex, SSTU/Assets/SC-GEN-PAR-MASK-A
+		texture = _AOMap, SSTU/Assets/SC-GEN-PAR-AO
+	}
+	COLORS
+	{
+		mainColor = white
+		secondColor = orange
+		detailColor = white
+	}
+}
+````
+
 
 ## Recoloring System
-
+As can be seen in the texture set example above, there is a COLORS block that denotes the default colors to be used by a recolorable texture set.
