@@ -1,12 +1,12 @@
 Base Color Mask Generation:
 
 Inputs:
-List of input colors, with a min and max difference.
-Original Diffuse Texture
+* Original Diffuse Texture
+* List of input colors -- 'base' color, with a min and max color to specify the range that should be mapped to the 'base' color.
 
 Outputs:
-Base Color Map created from diffuse + config values - for use in the base-color recoloring system.
-Detail Mask - grayscale texture for use in existing SSTU recoloring system.
+* Base Color Map created from diffuse + config values - for use in the base-color recoloring system.
+* Detail Mask - grayscale texture created from the baseColor and original textures, for use in existing SSTU recoloring system.
 
 ----
 As for thresholds you can also use the term cut-off. The idea being that if you set an origin mask color, you want to be able to specify where the ratios and mins, and maxes are at that should be recolored. For example, if you set the origin color at 127,127,127 and selected color at 255,0,0; then a pixel with color 126,126,126 would result at 254,0,0; but you would likely not want a pixel at 255,255,255 to end up as 255,128,128.
