@@ -103,19 +103,19 @@ Config Example:
 ````
 KSP_MODEL_SHADER
 {
-        // this is the name of the configuration
-        // it should be unique amongst KSP_MODEL_SHADER configs to allow for MM patching
+	// this is the name of the configuration
+	// it should be unique amongst KSP_MODEL_SHADER configs to allow for MM patching
 	name = SSTU/Assets/ST-GEN-DSP-ISS
 
-        //this is the name of the model file to adjust.
-        //you may specify multiple 'model =', which each line denoting a separate .mu model to adjust
+	//this is the name of the model file to adjust.
+	//you may specify multiple 'model =', which each line denoting a separate .mu model to adjust
 	model = SSTU/Assets/ST-GEN-DSP-ISS
-        //the TEXTURE blocks set up a material to be applied to one or more meshes
-        //see blow for examples/details on how to set these up
-        TEXTURE        
-        {
-              //internals here; see texture definition from above
-        }
+	//the TEXTURE blocks set up a material to be applied to one or more meshes
+	//see blow for examples/details on how to set these up
+	MATERIAL        
+	{
+		  //internals here; see texture definition from above
+	}
 }
 ````
 
@@ -127,7 +127,7 @@ KSP_MODEL_SHADER
 {
 	name = Glass
 	model = Squad/Parts/Command/Mk1-2Pod/model
-	TEXTURE
+	MATERIAL
 	{
 		shader = SSTU/PBR/StockMetallicBumped
 		mesh = SideWindow
@@ -147,23 +147,31 @@ MODULE
 {
     //standard module name
     name = KSPTextureSwitch
-    //this is the root transform from which the texture set will be applied; allows for models to use multiple texture-switch modules
+    
+	//this is the root transform from which the texture set will be applied; allows for models to use multiple texture-switch modules
     transformName = MainChuteTransform
-    //for recolorable texture sets, this is the name that will be displayed for the 'section' in the GUI
+    
+	//for recolorable texture sets, this is the name that will be displayed for the 'section' in the GUI
     sectionName = Main Chute
-    //each of these TEXTURESET defini
-    TEXTURESET
-    {			
-        name = Parachutes-A
-    }
-    TEXTURESET
-    {
-        name = Parachutes-B
-    }
-    TEXTURESET
-    {
-        name = Parachutes-C
-    }
+	
+	//define the default/starting texture set; must be a texture set added below
+	currentTextureSet = Parachutes-A
+	
+	//each 'textureSet=' line adds an additional texture set selection to the module
+	textureSet = Parachutes-A
+	textureSet = Parachutes-B
+	textureSet = Parachutes-C
+	
+	// you can also define them 'in-line', by adding the texture set directly to the module.  When done this way, these texture
+	// sets will not be able to be referenced anywhere else (no other patches can use them).  You also do not need the 'textureSet = '
+	// line for sets added in this way.
+	// The below example would add the 'Parachutes-D' texture set to the texture-switching module
+	KSP_TEXTURE_SET
+	{
+		//internal setup is the same as everywhere else
+		name = Parachutes-D
+		//MATERIAL blocks/etc would go here
+	}
 }
 ````
 And its texture-sets refer to root-node texture sets, constructed such as:
@@ -173,8 +181,8 @@ KSP_TEXTURE_SET
 {
 	name = Parachutes-A
 	title = Striped
-        recolorable = true
-	TEXTURE
+	recolorable = true
+	MATERIAL
 	{
 		shader = SSTU/Masked
 		texture = _MainTex, SSTU/Assets/SC-GEN-PAR-DIFF
