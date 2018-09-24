@@ -8,7 +8,7 @@ E.g.  the first TEXTURE block applies to all meshes except the window meshes.  T
 
 Example of the simplest material setup; applying a single material with a single texture to an entire model, with no additional properties specified.
 ````
-TEXTURE
+MATERIAL
 {
     //the name of the shader to use
     shader = KSP/Diffuse
@@ -24,7 +24,7 @@ Example of a compound material setup.  This ends up creating two materials, one 
 ````
 // the 'main' material assignment; in this case it is being applied
 // to all meshes EXCEPT those specified by the 'excludeMesh' definitions
-TEXTURE
+MATERIAL
 {
     //the name of the shader to use
     shader = SSTU/SolarShader
@@ -74,7 +74,7 @@ TEXTURE
 //the 'second' material assignment
 //this material will only be applied to the meshes specified by the 'mesh=' lines
 //which happens to be the meshes that were excluded from the first material
-TEXTURE
+MATERIAL
 {
     shader = SSTU/Masked
     texture = _MainTex, SSTU/Assets/ST-GEN-DSP-ISS-DIFF
