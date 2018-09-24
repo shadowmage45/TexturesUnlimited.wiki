@@ -3,8 +3,8 @@
 ## Material Definitions
 The same material definition format is used throughout the shader and texture handling functions.  It is specified as follows:
 
-A TEXTURE root level node.  This defines a set of textures that will be used to create (or adjust) a material.  Inside of it are contained the shader name, texture paths, shader properties, and mesh names to construct the material.  Multiple TEXTURE blocks may be used anywhere that they are supported, each denoting different shader/texture/mesh combinations that should be applied simultaneously.
-E.g.  the first TEXTURE block applies to all meshes except the window meshes.  The second TEXTURE block might only apply to only the window meshes (which meshes are in each block is specified in the configs).
+A MATERIAL root level node.  This defines a set of textures that will be used to create (or adjust) a material.  Inside of it are contained the shader name, texture paths, shader properties, and mesh names to construct the material.  Multiple MATERIAL blocks may be used anywhere that they are supported, each denoting different shader/texture/mesh combinations that should be applied simultaneously.
+E.g.  the first MATERIAL block applies to all meshes except the window meshes.  The second MATERIAL block might only apply to only the window meshes (which meshes are in each block is specified in the configs).
 
 Example of the simplest material setup; applying a single material with a single texture to an entire model, with no additional properties specified.
 ````
