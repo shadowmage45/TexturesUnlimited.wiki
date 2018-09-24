@@ -119,8 +119,6 @@ KSP_MODEL_SHADER
 }
 ````
 
-````
-
 Example of a single material being used to replace the window shaders on one of the stock command pods:
 ````
 KSP_MODEL_SHADER
@@ -136,7 +134,6 @@ KSP_MODEL_SHADER
 		texture = _MetallicGlossMap, YourModHere/Assets/newWindowMET
 	}
 }
-````
 ````
 
 ## Texture Switch
