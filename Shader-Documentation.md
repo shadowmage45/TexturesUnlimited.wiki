@@ -44,12 +44,70 @@ Used by the recoloring system to remove user control and recoloring input of met
 
 ### Parameter Inputs
 #### _Color - RGB - Optional RGBA
+Multiplier to the texture sampled color value for diffuse/albedo coloring.  Alpha channel serves as a multiplier to texture sampled alpha value for transparency.
+#### _Metal - Float - Metallic Workflow Only
+Multiplier to the texture based metallic value.  If no texture is provided, this is the main metallic value control.
+#### _SpecularColor - RGB - Specular/Legacy Workflow Only
+Multiplier to the texture based specular color.  If no texture is provided, this is the main specular color control.
+#### _Smoothness - Float
+Multiplier to the texture based smoothness.  If no texture is provided, this is the main smoothness control.
+#### _EmissiveColor - RGBA
+Multiplier to the input emission texture.  Self-multiplies by the alpha channel;  output = RGB * A.
+#### _Opacity - Float
+Manual opacity control used by KSP for part highlighting functions - do not manually adjust.  Use _Color alpha channel for user specified opacity.
+#### _RimFalloff
+Used by KSP for part highlighting functions.
+#### _RimColor
+Used by KSP for part highlighting functions.
+#### _TemperatureColor
+Used by KSP for temperature/heat based glow effects.
+#### _BurnColor
+Used by KSP for ??
+#### _SubSurfAmbient
+Subsurface scattering ambient light factor.
+#### _SubSurfScale
+Subsurface scattering effect multiplier.
+#### _SubSurfPower
+Subsurface scattering exponential/non-linear growth factor.
+#### _SubSurfDistort
+Subsurface scattering surface-normal distortion contribution factor.
+#### _SubSurfAtten
+Subsurface scattering thickness-texture driven light attenuation factor.
+#### _MaskColor1 - RGBA
+* RGB = Diffuse/Albedo for Channel 1 (Main)
+* A = Smoothness for Channel 1 (Main)
+#### _MaskColor2 - RGBA
+* RGB = Diffuse/Albedo for Channel 2 (Second)
+* A = Smoothness for Channel 2 (Second)
+#### _MaskColor3 - RGBA
+* RGB = Diffuse/Albedo for Channel 3 (Detail)
+* A = Smoothness for Channel 3 (Detail)
+#### _MaskMetallic - RGB
+* R = Metal value for Channel 1 (Main)
+* G = Metal value for Channel 2 (Second)
+* B = Metal value for Channel 3 (Detail)
+#### _Channel1Norm - RGB
+* R = Diffuse Normalization - For Channel 1 (Main)
+* G = Metal/Spec Normalization - For Channel 1 (Main)
+* B = Smoothness Normalization - For Channel 1 (Main)
+#### _Channel2Norm - RGB
+* R = Diffuse Normalization - For Channel 2 (Second)
+* G = Metal/Spec Normalization - For Channel 2 (Second)
+* B = Smoothness Normalization - For Channel 2 (Second)
+#### _Channel3Norm - RGB
+* R = Diffuse Normalization - For Channel 3 (Detail)
+* G = Metal/Spec Normalization - For Channel 3 (Detail)
+* B = Smoothness Normalization - For Channel 3 (Detail)
 
 ### Keyword activated features
-
-
+#### TU_SUBSURF_OFF (default) / TU_SUBSURF
+#### TU_RECOLORING_OFF (default) / TU_RECOLORING_STANDARD
+#### TU_STD_SPEC (default) / TU_STOCK_SPEC
+Controls if smoothness data is sampled from spec/metal alpha channel (TU_STD_SPEC), or from diffuse alpha channel (TU_STOCK_SPEC).
+#### TU_RECOLOR_NORM_OFF (default) / TU_RECOLOR_NORM / TU_RECOLOR_INPUT / TU_RECOLOR_NORM_INPUT
+----
 ## Subsurface Scattering
-
+----
 ## Recoloring
 
 * Portions in the mask that are [R]ed will be controlled by the Main recoloring controls
