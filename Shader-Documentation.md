@@ -2,6 +2,27 @@
 
 ## Shader Summary
 The shaders included in TexturesUnlimited are:
+* TU/Metallic - PBR - Metallic Workflow
+* TU/Specular - PBR - Specular Workflow
+* TU/Legacy - BlinnPhong - Colored Specular
+* TU/Transparent/Metallic - transparent version of above - depth test on, z-write off, standard blending (additive?)
+* TU/Transparent/Specular - transparent version of above - depth test on, z-write off, standard blending (additive?)
+* TU/Transparent/Legacy - transparent version of above - depth test on, z-write off, standard blending (additive?)
+
+----
+
+## Shader Details
+
+All of the TU/ shader share a common set of functionality; their only differences are in the workflow/lighting model used, as described above.
+
+
+
+### Recoloring
+
+
+----
+# Legacy Shader Documentation
+The following legacy shaders are included with TU for backwards compatibility with existing mods and texture sets.
 * SSTU/PBR/Metallic - U5 Standard Metallic analogue
 * SSTU/PBR/StockMetallicBumped - Metallic shader that uses diffuse-A channel for gloss/smoothness
 * SSTU/PBR/MetallicTransparent - U5 Standard Metallic shader w/transparency support
@@ -10,10 +31,6 @@ The shaders included in TexturesUnlimited are:
 * SSTU/PBR/MaskedTransparent - PBR 'Recoloring' shader w/transparency support
 * SSTU/SolarShader - Legacy back-lit 'Solar Panel' shader
 * SSTU/PBR/Solar - PBR back-lit 'Solar Panel' shader
-
-----
-## Shader Details
-
 
 ### SSTU/PBR/Metallic
 Unity 5 Standard Metallic Shader analogue, with a subset of supported features.  All main texture inputs exist and are used equivalently to U5S.  The only adjustable 'property' is the main Color property.  Full documentation of texture use can be found:  https://docs.unity3d.com/Manual/shader-StandardShader.html
