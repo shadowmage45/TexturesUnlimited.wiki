@@ -105,11 +105,4 @@ Subsurface scattering thickness-texture driven light attenuation factor.
 #### TU_STD_SPEC (default) / TU_STOCK_SPEC
 Controls if smoothness data is sampled from spec/metal alpha channel (TU_STD_SPEC), or from diffuse alpha channel (TU_STOCK_SPEC).
 #### TU_RECOLOR_NORM_OFF (default) / TU_RECOLOR_NORM / TU_RECOLOR_INPUT / TU_RECOLOR_NORM_INPUT
-----
-## Subsurface Scattering
-----
-## Recoloring
 
-* Portions in the mask that are [R]ed will be controlled by the Main recoloring controls
-* Portions in the mask that are [G]reen will be controlled by the Secondary recoloring controls
-* Portions in the mask that are [B]lue will be controlled by the Detail recoloring controls
