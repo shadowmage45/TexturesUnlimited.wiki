@@ -17,7 +17,7 @@ Multiplier/scale factor applied to the subsurface output.
 #### _SubSurfPower - Float
 Exponential/non-linear growth factor applied to the subsurface output.
 #### _SubSurfDistortion - Float
-Higher distortion levels 'pull' the emitted light towards the surface normal (which may be towards or away from the viewer).
+Higher distortion levels 'pull' the emitted light towards the surface (which may be towards or away from the viewer).  Negative distortion levels limit/minimize view-direction dependence.
 #### _SubSurfAttenuation - Float
 Determines how 'thick' the object is; used as a base multiplier to the input thickness texture.  Higher values simulate a thicker object, and more light loss.
 
@@ -31,7 +31,7 @@ MATERIAL
     //  needed for the material would be placed here
 
     //the below will activate the effect, specify the thickness texture (optional),
-    //  and specify the parameter values (optional)
+    //  and specify the parameter values (optional, defaults shown)
     texture = _Thickness, YourModName/Assets/YourTextureName
     keyword = TU_SUBSURF
     float = _SubSurfAmbient, 0.1
