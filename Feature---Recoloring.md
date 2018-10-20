@@ -6,10 +6,51 @@ The system has a few main parts that drive its functions:
 * User Specified Color and material Parameters (RGB, Metal, Smoothness)
 * Normalization Texture
 * Meta/Gloss/Smoothness control mask
+* MATERIAL system to specify shaders and materials
+* COLOR block in texture sets to specify the default Main/Second/Detail colors to use
+* Optional PartModule that can be added to parts to allow for user-recoloring on supported texture sets while in the VAB/SPH
 
-## _MaskTex - RGBA Mask Texture
+It functions by replacing the color information in the original texture (and/or metallic/specular/smoothness) with the information supplied by the user.  The system will also attempt to extract any details that it can out of the original texture and mix these back in with the user specified color.
+
+## Inputs
+
+### _MaskTex - RGBA Mask Texture
 * Portions in the mask that are [R]ed will be controlled by the Main recoloring controls
 * Portions in the mask that are [G]reen will be controlled by the Secondary recoloring controls
 * Portions in the mask that are [B]lue will be controlled by the Detail recoloring controls
 * Portions in the mask that are BLACK will use the values from the default textures (diff/metal/spec) for those pixels.
 * [A]lpha channel should contain Luminance Normalization data if normalization is desired (Optional).
+
+### _MaskColor1/2/3 - RGBA Colors for Main, Second, Detail
+
+
+## Example
+The following example will show how to create a recoloring setup for an existing full-colored textured model, as used in KSP.  This will include creation of the main section mask, metallic mask and normalization masks, as well as creation of texture set configs.  A stock model will be used in the tutorial, but the steps should be the same for any other models.
+
+First, gather your source materials and tools.  You will need the assets and tools listed below in order to follow this tutorial:
+* Original Diffuse and Specular/Smoothness textures for the part (png/dds)
+* Gimp, Photoshop, or any photo application capable of layer flipping, threshold-based flood-fill/select, and layer blending mode selection (screen and difference).  More capabilities help.  Gimp will be used in this tutorial.
+* DDS conversion tools - either in your image editor, or stand alones.  If your source textures are DDS, you will need to load them into your image editor somehow (pre convert, or built-in handling).
+
+### Preparation Work - Getting Started
+Create a new project in your image editor, RGBA, 32 bit, with the width and height of your source textures.  Import the source normal and specular textures into the project.  
+
+If your specular data is in the alpha channel of the diffuse texture, do the following to get it into a separate layer, and remove it from the RGB layers:
+* Colors -> Components -> Decompose -> Select RGBA, ToLayers -> Enter/Proceed
+* You should now have a new 'project' with four layers in it, one for each channel
+* Colors -> Components -> Compose -> Select RGB, and for the input layers select the R,G,B from the decompose operation.
+* You should now have a second new project, with the composited RGB layers in a single layer, with no alpha channel.
+* Copy the alpha channel from step 2 into the new project as a new layer.  Close the first two projects; you are done with them.
+* You should now have a single project open (the newest one created), and it should contain two layers -- your diffuse RGB, and the specular/smoothness as a grayscale layer.
+
+
+### Recoloring Mask Creation
+The recoloring mask specifies what portions of the model the user can recolor from each of the user-input channels, and what portions of the original texture are used untouched.
+
+An important step after the basic mask is created is to normalize (in the vector terminology) the aliasing of edges between adjoining masked sections -- the sum value of the colors for R+G+B in any pixel should not exceed 255i/1.0f, or there will be artifacts in the rendering.  A lower value is acceptable, but it will cause the original texture to 'bleed through'.
+
+In order to normalize the mask, the following steps should be followed.
+
+
+### Normalization Mask Creation
+### Texture Set / Configuration Files
