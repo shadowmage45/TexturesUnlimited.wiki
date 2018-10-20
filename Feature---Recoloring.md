@@ -35,13 +35,26 @@ First, gather your source materials and tools.  You will need the assets and too
 ### Preparation Work - Getting Started
 Create a new project in your image editor, RGBA, 32 bit, with the width and height of your source textures.  Import the source normal and specular textures into the project.  
 
-If your specular data is in the alpha channel of the diffuse texture, do the following to get it into a separate layer, and remove it from the RGB layers:
+If your specular/smoothness data is in the alpha channel of an existing texture, do the following to get it into a separate layer, and remove it from the RGB layers:
 * Colors -> Components -> Decompose -> Select RGBA, ToLayers -> Enter/Proceed
 * You should now have a new 'project' with four layers in it, one for each channel
 * Colors -> Components -> Compose -> Select RGB, and for the input layers select the R,G,B from the decompose operation.
 * You should now have a second new project, with the composited RGB layers in a single layer, with no alpha channel.
 * Copy the alpha channel from step 2 into the new project as a new layer.  Close the first two projects; you are done with them.
 * You should now have a single project open (the newest one created), and it should contain two layers -- your diffuse RGB, and the specular/smoothness as a grayscale layer.
+
+### Metallic Mask Creation
+The metallic mask texture specifies what portions of a texture represent uncovered metallic materials in the model. A metallic mask should consist mostly of white or black values, with very few shades of gray (and when used, very close to either black or white).  Most objects in the real world either -are- metallic, or they are -not-; there is very little inbetween.
+
+The creation of this texture depends highly upon the layout and setup of the original source texture, the colors used, and if the specular/smoothness can be used to help in its creation.  You may need to create this entirely by hand/manually, or wait until after the recoloring mask has been created and use it to help.
+
+In this case, the source specular texture can be used to create most of the metallic mask, with only a few manual adjustments needed.
+* Create a new copy of the specular map layer, hide the original and all other layers
+* Colors -> Levels -> Value -> Adjust start, mid, and end-points to add contrast to the existing data; some loss of detail is acceptable, we can add it back in if absolutely needed.
+
+Its not perfect, but will do.  Use a brush/selection/fill tool to black out the windows, we actually don't want those to be metallic.  If desired, add a few smudge/details from the original textures back in (diffuse and/or specular!) using various blending modes.  Clean up any pixelated artifacts.  Maybe invert the gradient in the windows and add it in, for a metallic-towards-the-edges effect (it'll look cool...).
+
+At this point your metallic mask is done.  Save the layer, as we'll need it later on for normalization mask creation and texture-export.
 
 
 ### Recoloring Mask Creation
@@ -53,4 +66,5 @@ In order to normalize the mask, the following steps should be followed.
 
 
 ### Normalization Mask Creation
+### Texture Export
 ### Texture Set / Configuration Files
