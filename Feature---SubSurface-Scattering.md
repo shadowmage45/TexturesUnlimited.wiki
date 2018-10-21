@@ -34,7 +34,7 @@ MATERIAL
     //  and specify the parameter values (optional, defaults shown)
     texture = _Thickness, YourModName/Assets/YourTextureName
     keyword = TU_SUBSURF
-    float = _SubSurfAmbient, 0.1
+    float = _SubSurfAmbient, 0
     float = _SubSurfScale, 1
     float = _SubSurfPower, 1
     float = _SubSurfDistortion, 0
