@@ -57,6 +57,8 @@ Its not perfect, but will do.  Use a brush/selection/fill tool to black out the 
 At this point your metallic mask is done.  Save the layer, as we'll need it later on for normalization mask creation and texture-export.
 
 
+
+
 ### Recoloring Mask Creation
 The recoloring mask specifies what portions of the model the user can recolor from each of the user-input channels, and what portions of the original texture are used untouched.
 
