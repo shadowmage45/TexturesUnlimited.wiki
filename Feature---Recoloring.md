@@ -73,12 +73,28 @@ In this example, there is 'stock white' and 'stock gray' for the two main colors
 
 
 
-
+* Un-needed if standard layered building of the masks is used?
 An important step after the basic mask is created is to normalize (in the vector terminology) the aliasing of edges between adjoining masked sections -- the sum value of the colors for R+G+B in any pixel should not exceed 255i/1.0f, or there will be artifacts in the rendering.  A lower value is acceptable, but it will cause the original texture to 'bleed through'.
 
 In order to normalize the mask, the following steps should be followed.
 
 
 ### Normalization Mask Creation
+
+Normalization masks provide the data that the recoloring system needs in order to extract the details from the original diffuse, metallic/spec color, and smoothness input textures.  There is one normalization mask for each of those inputs, for a total of three masks to create.  The method to create them is identical aside from varying the source texture that you work with.
+
+First, gather your RGB diffuse, RGB spec color or grayscale metallic, and grayscale smoothness texture/layers.  Need them all as individual layers for this to start; so if you have some in the alpha channels of the others, follow the previously outlined steps to get them as separate layers.  For the RGB diffuse and/or RGB spec-color textures, convert them to a grayscale luminance texture.
+
+Work on one input texture at a time, following these steps for each:
+* For each main color section visible in the input luminance texture
+  * Create a new empty layer to work in, put it above the input texture you are working on.  Set it to 'difference' blending mode.  This will make the viewport display white in areas of large difference, and black in areas of no difference.  This will give us an easy visual guage of how close our luminance mask is, and will show us exactly what details will remain (details will be white, everything else should be black.
+  * Use the flood select/color select tool to select portions of the original texture by their average color, and then flood-fill that selection on your new mask layer with an arbitrary gray color.
+  * Use the color->levels or color-> brightness/contrast tools to adjust the value of the selection in your new layer until the viewport displays black for the majority of the section.
+  * Hide the newly created layer, and go on to the next color/section.
+* Once all sections are done, change the layers back to 'normal' blending mode, flatten them down, and compare it with the original source image.  They should be very similar in form, with the new mask looking like the original minus any of the 'details' (bolts/shading/highlights/scratches/etc).  
+* This is the completed normalization mask for the channel.  Save the layer for use later in compositing the textures, as the textures consist of multiple channels.
+
+
+
 ### Texture Export
 ### Texture Set / Configuration Files
