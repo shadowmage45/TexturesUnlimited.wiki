@@ -60,6 +60,18 @@ At this point your metallic mask is done.  Save the layer, as we'll need it late
 ### Recoloring Mask Creation
 The recoloring mask specifies what portions of the model the user can recolor from each of the user-input channels, and what portions of the original texture are used untouched.
 
+Most diffuse textures only have one or two main colors in them, so we can generally use those to guide our mask creation, but you don't have to; you can create entirely new color patterns from the original texture if desired.
+
+In this example, there is 'stock white' and 'stock gray' for the two main colors that we will use to guide or mask creation.  
+* Create an empty layer, label it 'black-Background', flood fill it with solid black.
+* Create an empty layer, label it 'red-Main', flood-fill it with solid red (255,0,0).  Will will delete portions of this layer later to un-mask parts of the stock texture (windows/etc)
+* Create a new empty layer, label it 'green-Second', and use the flood-select tool to select the gray areas from the original texture; adjust the tool's treshold values to get as much of the original as you can without too much bleed or artifacting.  In this empty layer, fill your selected areas with full green (0,255,0)
+* Create a new empty layer, label it 'blue-Detail'.  Paint any 'details' you want on your part into this layer -- examples might be racing stripes, or maybe some of the white panels in the original are adjustable separately.  If your source texture has three primary colors to it, you may follow suit and use the detail channel for that color selection.
+* Delete/crop from the 'red-Main' layer any portions of the original texture that you do not want to be recolorable.
+
+
+
+
 An important step after the basic mask is created is to normalize (in the vector terminology) the aliasing of edges between adjoining masked sections -- the sum value of the colors for R+G+B in any pixel should not exceed 255i/1.0f, or there will be artifacts in the rendering.  A lower value is acceptable, but it will cause the original texture to 'bleed through'.
 
 In order to normalize the mask, the following steps should be followed.
