@@ -86,17 +86,21 @@ Subsurface scattering thickness-texture driven light attenuation factor.
 * R = Metal value for Channel 1 (Main)
 * G = Metal value for Channel 2 (Second)
 * B = Metal value for Channel 3 (Detail)
-#### _Channel1Norm - RGB
+#### _DiffuseNorm - RGB
 * R = Diffuse Normalization - For Channel 1 (Main)
-* G = Metal/Spec Normalization - For Channel 1 (Main)
-* B = Smoothness Normalization - For Channel 1 (Main)
-#### _Channel2Norm - RGB
-* R = Diffuse Normalization - For Channel 2 (Second)
-* G = Metal/Spec Normalization - For Channel 2 (Second)
-* B = Smoothness Normalization - For Channel 2 (Second)
-#### _Channel3Norm - RGB
-* R = Diffuse Normalization - For Channel 3 (Detail)
-* G = Metal/Spec Normalization - For Channel 3 (Detail)
+* G = Diffuse Normalization - For Channel 2 (Second)
+* B = Diffuse Normalization - For Channel 3 (Detail)
+#### _MetalNorm - RGB (Metallic workflow only)
+* R = Metal Normalization - For Channel 1 (Main)
+* G = Metal Normalization - For Channel 2 (Second)
+* B = Metal Normalization - For Channel 3 (Detail)
+#### _SpecularNorm - RGB (Specular workflow only)
+* R = Specular Color Luminance Normalization - For Channel 1 (Main)
+* G = Specular Color Luminance Normalization - For Channel 2 (Second)
+* B = Specular Color Luminance Normalization - For Channel 3 (Detail)
+#### _SmoothnessNorm - RGB (Specular workflow only)
+* R = Smoothness Normalization - For Channel 1 (Main)
+* G = Smoothness Normalization - For Channel 2 (Second)
 * B = Smoothness Normalization - For Channel 3 (Detail)
 
 ### Keyword activated features
