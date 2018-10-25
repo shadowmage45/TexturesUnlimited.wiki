@@ -4,13 +4,13 @@ Textures Unlimited features a shader based 'recoloring' system that can allow fo
 The system has a few main parts that drive its functions:
 * Mask Texture specifying areas that can be recolored by user, and which recoloring channel affects it
 * User Specified Color and material Parameters (RGB, Metal, Smoothness)
-* Normalization Texture
-* Meta/Gloss/Smoothness control mask
+* Per-recoloring region normalization parameters and optional full-material normalization texture inputs
+* Meta/Gloss/Smoothness control mask - disable recoloring of specific parts of the model for specific channels
 * MATERIAL system to specify shaders and materials
 * COLOR block in texture sets to specify the default Main/Second/Detail colors to use
-* Optional PartModule that can be added to parts to allow for user-recoloring on supported texture sets while in the VAB/SPH
+* Optional (but very useful) PartModule that can be added to parts to allow for user-recoloring on supported texture sets while in the VAB/SPH
 
-It functions by replacing the color information in the original texture (and/or metallic/specular/smoothness) with the information supplied by the user.  The system will also attempt to extract any details that it can out of the original texture and mix these back in with the user specified color.
+It functions by replacing the color information in the original texture (and/or metallic/specular/smoothness) with the information supplied by the config file and/or selected by the user.  The system will also attempt to extract any details that it can out of the original texture and mix these back in with the user specified color by using the provided normalization parameters and/or textures.
 
 ## Inputs
 
@@ -54,10 +54,6 @@ In this case, the source specular texture can be used to create most of the meta
 
 Its not perfect, but will do.  Use a brush/selection/fill tool to black out the windows, we actually don't want those to be metallic.  If desired, add a few smudge/details from the original textures back in (diffuse and/or specular!) using various blending modes.  Clean up any pixelated artifacts.  Maybe invert the gradient in the windows and add it in, for a metallic-towards-the-edges effect (it'll look cool...).
 
-At this point your metallic mask is done.  Save the layer, as we'll need it later on for normalization mask creation and texture-export.
-
-
-
 
 ### Recoloring Mask Creation
 The recoloring mask specifies what portions of the model the user can recolor from each of the user-input channels, and what portions of the original texture are used untouched.
@@ -78,8 +74,10 @@ An important step after the basic mask is created is to normalize (in the vector
 
 In order to normalize the mask, the following steps should be followed.
 
+### Normalization Parameter Generation 
 
-### Normalization Mask Creation
+
+### Normalization Mask Creation (advanced feature, optional, use normalization parameters for 'simple' setups)
 
 Normalization masks provide the data that the recoloring system needs in order to extract the details from the original diffuse, metallic/spec color, and smoothness input textures.  There is one normalization mask for each of those inputs, for a total of three masks to create.  The method to create them is identical aside from varying the source texture that you work with.
 
