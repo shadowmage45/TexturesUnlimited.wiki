@@ -76,6 +76,30 @@ In order to normalize the mask, the following steps should be followed.
 
 ### Normalization Parameter Generation 
 
+Recoloring of a fully masked pixel is accomplished through the following very simple method:
+Detail = originalTextureValueGrayscale - normalizationValue
+Output = userSelectedColor + detail
+
+For each of the recolorable sections in the main texture (Main, Second, Detail), you need to specify the average luminance of the diffuse/metal/specular/smoothness textures.  This is a single floating point value per section, which is applied against the original texture in order to extract details.  The details are then added back onto the users' selected color for a section, and the results sent off to the render pipeline.
+
+These normalization values are specified in each MATERIAL block that will use a recoloring shader.  They are specifed in the following fashion (note that you will only need the inputs for your workflow; no need for _SpecularNorm if using a metallic shader).  
+
+````
+	MATERIAL
+	{
+		texture = _MaskTex,TU-Examples/mk2Cockpit/MK2-Cockpit-MASK
+		keyword = TU_RECOLOR
+		//recoloring parameters to control color normalization settings
+		vector = _DiffuseNorm,0.69,0.23,0.101
+		vector = _SmoothnessNorm,0.208,0.062,0.305
+		vector = _MetalNorm,0,0,1
+                vector = _SpecularNorm,0,0,0
+	}
+````
+Each parameter is a vector with three components (_DiffuseNorm), where each component corresponds to one of the recoloring sections;  _DiffuseNorm.r corresponds to the Red recoloring mask (Main), _DiffuseNorm.g corresponds to the Green recoloring mask (Second), and _DiffuseNorm.b effects the Blue recoloring mask (Detail).  When defining these in the config, they are specified in the fashion 'vector=_DiffuseNorm,RED,GREEN,BLUE' (with the same applying to the other normalization parameters).
+
+There is an optional stand-alone tool in development that you will be able to use to determine starting values to use.  Provide it the input textures (diffuse,metal,specular), set the channels mapping up as used in the shader, and it will output the normalization values to use in your config file (actually provides the entire copy/paste snippet to place into the MATERIAL blocks).
+
 
 ### Normalization Mask Creation (advanced feature, optional, use normalization parameters for 'simple' setups)
 
