@@ -12,6 +12,12 @@ The system has a few main parts that drive its functions:
 
 It functions by replacing the color information in the original texture (and/or metallic/specular/smoothness) with the information supplied by the config file and/or selected by the user.  The system will also attempt to extract any details that it can out of the original texture and mix these back in with the user specified color by using the provided normalization parameters and/or textures.
 
+## Terminology
+* **Recoloring Mask** - RGB Texture, where each channel represents a 'region'.  R=Main, G=Second, B=Detail.  Determines what parts of a texture are recolored by which controls in the UI.
+* **Recoloring Section** - Corresponds to a single TUPartVariant or KSPTextureSwitch module.  Contains a set of Main/Second/Detail regions in the GUI. 
+* **Recoloring Region** - Main / Second / Detail color selections -- each one is a 'region' that corresponds to a channel from the recoloring mask and a region selection in the recoloring GUI.
+* **Normalization Parameter** - The value that when subtracted from a pixel of a texture will return the value of the details for that pixel, in a +/- 0 range.  Basically the 'average' color of a region in the texture.
+
 ## Inputs
 
 ### _MaskTex - RGBA Mask Texture
